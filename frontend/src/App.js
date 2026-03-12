@@ -26,75 +26,18 @@ function getNextRoute(user) {
 
 function AppRoutes() {
   const { user, token } = useAuth();
-
   return (
     <Routes>
       <Route path="/" element={!token ? <Onboarding /> : <Navigate to={getNextRoute(user)} replace />} />
       <Route path="/auth" element={!token ? <Auth /> : <Navigate to={getNextRoute(user)} replace />} />
-      <Route
-        path="/verify-location"
-        element={
-          <ProtectedRoute>
-            <VerifyLocation />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/create-profile"
-        element={
-          <ProtectedRoute>
-            <CreateProfile />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/verify-face"
-        element={
-          <ProtectedRoute>
-            <FaceVerify />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/browse"
-        element={
-          <ProtectedRoute requiredGender="female">
-            <Browse />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/waiting"
-        element={
-          <ProtectedRoute requiredGender="male">
-            <Waiting />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/matches"
-        element={
-          <ProtectedRoute>
-            <Matches />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/chat/:matchId"
-        element={
-          <ProtectedRoute>
-            <Chat />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/settings"
-        element={
-          <ProtectedRoute>
-            <Settings />
-          </ProtectedRoute>
-        }
-      />
+      <Route path="/verify-location" element={<ProtectedRoute><VerifyLocation /></ProtectedRoute>} />
+      <Route path="/create-profile" element={<ProtectedRoute><CreateProfile /></ProtectedRoute>} />
+      <Route path="/verify-face" element={<ProtectedRoute><FaceVerify /></ProtectedRoute>} />
+      <Route path="/browse" element={<ProtectedRoute requiredGender="female"><Browse /></ProtectedRoute>} />
+      <Route path="/waiting" element={<ProtectedRoute requiredGender="male"><Waiting /></ProtectedRoute>} />
+      <Route path="/matches" element={<ProtectedRoute><Matches /></ProtectedRoute>} />
+      <Route path="/chat/:matchId" element={<ProtectedRoute><Chat /></ProtectedRoute>} />
+      <Route path="/settings" element={<ProtectedRoute><Settings /></ProtectedRoute>} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
@@ -105,7 +48,7 @@ function App() {
     <AuthProvider>
       <BrowserRouter>
         <AppRoutes />
-        <Toaster position="top-center" theme="dark" richColors />
+        <Toaster position="top-center" theme="light" richColors />
       </BrowserRouter>
     </AuthProvider>
   );

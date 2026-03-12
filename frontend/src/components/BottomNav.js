@@ -6,24 +6,20 @@ export default function BottomNav() {
   const { user } = useAuth();
   const location = useLocation();
 
+  const showNavPaths = ["/browse", "/waiting", "/matches", "/chat", "/settings"];
+  if (!showNavPaths.some((p) => location.pathname.startsWith(p))) return null;
+
   const femaleLinks = [
     { to: "/browse", icon: Heart, label: "Discover" },
     { to: "/matches", icon: MessageCircle, label: "Matches" },
     { to: "/settings", icon: Settings, label: "Settings" },
   ];
-
   const maleLinks = [
     { to: "/waiting", icon: User, label: "Status" },
     { to: "/matches", icon: MessageCircle, label: "Matches" },
     { to: "/settings", icon: Settings, label: "Settings" },
   ];
-
   const links = user?.gender === "female" ? femaleLinks : maleLinks;
-
-  const showNavPaths = ["/browse", "/waiting", "/matches", "/chat", "/settings"];
-  if (!showNavPaths.some((p) => location.pathname.startsWith(p))) {
-    return null;
-  }
 
   return (
     <nav
@@ -36,13 +32,19 @@ export default function BottomNav() {
           to={to}
           data-testid={`nav-${label.toLowerCase()}`}
           className={({ isActive }) =>
-            `flex flex-col items-center gap-1 transition-colors duration-200 py-1 px-3 ${
-              isActive ? "text-accent" : "text-muted-foreground hover:text-foreground"
-            }`
+            `flex flex-col items-center gap-1 transition-colors duration-200 py-1 px-3 ${isActive ? "" : ""}`
           }
         >
-          <Icon size={22} strokeWidth={isActive => isActive ? 2.5 : 1.5} />
-          <span className="text-xs font-medium">{label}</span>
+          {({ isActive }) => (
+            <>
+              <Icon size={22} strokeWidth={isActive ? 2.5 : 1.8}
+                style={{ color: isActive ? "#E99693" : "#5B5E6E" }} />
+              <span className="text-xs font-semibold"
+                style={{ color: isActive ? "#E99693" : "#5B5E6E" }}>
+                {label}
+              </span>
+            </>
+          )}
         </NavLink>
       ))}
     </nav>

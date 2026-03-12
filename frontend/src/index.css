@@ -6,31 +6,36 @@
 
 @layer base {
   :root {
-    --background: 223 39% 7%;
-    --foreground: 50 60% 98%;
-    --card: 224 34% 13%;
-    --card-foreground: 50 60% 98%;
-    --popover: 224 34% 13%;
-    --popover-foreground: 50 60% 98%;
-    --primary: 50 60% 98%;
-    --primary-foreground: 223 39% 7%;
-    --secondary: 214 32% 17%;
-    --secondary-foreground: 50 60% 98%;
-    --muted: 214 32% 17%;
-    --muted-foreground: 214 17% 65%;
-    --accent: 0 60% 69%;
-    --accent-foreground: 50 60% 98%;
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 50 60% 98%;
-    --border: 214 25% 20%;
-    --input: 214 32% 17%;
-    --ring: 0 60% 69%;
+    /* Light warm cream theme — matching reference design */
+    --background: 40 31% 96%;
+    --foreground: 222 32% 24%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 32% 24%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 32% 24%;
+    --primary: 222 32% 24%;
+    --primary-foreground: 40 31% 96%;
+    --secondary: 220 20% 93%;
+    --secondary-foreground: 222 32% 24%;
+    --muted: 220 20% 93%;
+    --muted-foreground: 220 10% 42%;
+    --accent: 2 66% 72%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 58%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 30 12% 87%;
+    --input: 30 12% 91%;
+    --ring: 2 66% 72%;
     --radius: 1rem;
-    --verified: 162 84% 39%;
+    --verified: 162 72% 36%;
   }
 
   * {
     @apply border-border;
+  }
+
+  html {
+    color-scheme: light;
   }
 
   body {
@@ -50,36 +55,52 @@
     font-family: 'Manrope', sans-serif;
   }
 
+  /* Light glass effect */
   .glass {
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    background: rgba(0, 0, 0, 0.4);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid rgba(0, 0, 0, 0.07);
   }
 
+  /* Subtle card shadows for light mode */
   .card-shadow {
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+    box-shadow: 0 2px 16px rgba(42, 54, 81, 0.07);
   }
 
+  .card-shadow-lg {
+    box-shadow: 0 8px 40px rgba(42, 54, 81, 0.12);
+  }
+
+  /* Salmon gradient text */
   .text-gradient-rose {
-    background: linear-gradient(135deg, #e17f7f, #c06060);
+    background: linear-gradient(135deg, #E99693, #d47373);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
 
+  /* Salmon text (the "often" highlight) */
+  .text-often {
+    color: #E99693;
+  }
+
   .no-scrollbar::-webkit-scrollbar {
     display: none;
   }
-
   .no-scrollbar {
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
 }
 
-@layer base {
-  [data-debug-wrapper="true"] {
-    display: contents !important;
+/* On wider screens, show a centered column with subtle frame */
+@media (min-width: 600px) {
+  body {
+    background-color: #EDE8DF;
+  }
+
+  .app-container {
+    box-shadow: 0 0 60px rgba(42, 54, 81, 0.12);
   }
 }
