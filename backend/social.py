@@ -50,7 +50,8 @@ async def browse_profiles(current_user: dict = Depends(get_current_user)):
     if liked_ids:
         query["id"] = {"$nin": liked_ids}
 
-    profiles = await db.users.find(query, {"_id": 0, "hashed_password": 0}).to_list(50)
+    EXCLUDE = {"_id": 0, "hashed_password": 0, "location_email": 0, "geo_lat": 0, "geo_lng": 0, "reported_count": 0}
+    profiles = await db.users.find(query, EXCLUDE).to_list(50)
     return profiles
 
 

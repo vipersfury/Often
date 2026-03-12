@@ -20,11 +20,9 @@ export default function BottomNav() {
 
   const links = user?.gender === "female" ? femaleLinks : maleLinks;
 
-  const hiddenPaths = ["/", "/auth", "/verify-location", "/create-profile", "/verify-face"];
-  if (hiddenPaths.some((p) => location.pathname.startsWith(p) && p !== "/matches" && p !== "/settings")) {
-    if (!location.pathname.startsWith("/browse") && !location.pathname.startsWith("/waiting") && !location.pathname.startsWith("/matches") && !location.pathname.startsWith("/settings") && !location.pathname.startsWith("/chat")) {
-      return null;
-    }
+  const showNavPaths = ["/browse", "/waiting", "/matches", "/chat", "/settings"];
+  if (!showNavPaths.some((p) => location.pathname.startsWith(p))) {
+    return null;
   }
 
   return (
